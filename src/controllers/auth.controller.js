@@ -24,16 +24,25 @@ async function registerUser(req,res){
             id:user._id 
     }, process.env.JWT_SECRET)
 
+    //we are storing the token of the user in the cookie storage of the website 
+    res.cookie('token',token); 
+    
     res.status(201).json({
         mesage:"user registered succesfully",
         user,
-        token
     })
 
 
     }
+//we are sending the token which was given by our jwt and the server
+//now we are sendint that unique token back from the server which was saved in cookie 
+async function getUser(req,res){
+    res.json({
+        message:"got the user data",
+        userToken: req.cookies
+    })
+}
 
 
 
-
-module.exports = { registerUser } //destructing and sending as a object to the auth.routes
+module.exports = { registerUser ,getUser } //destructing and sending as a object to the auth.routes
