@@ -9,7 +9,22 @@ require('dotenv').config()
 async function registerUser(req,res){
 
     const {userName , email , password}= req.body; //destructuring the input taken from the body
-    //creating a user 
+    
+   
+      //as we have made the email unique so when ever we are trying to make a new user it gives us E11000 duplicate key error collection:
+    //checking if unique emails exists or not
+    const isUserExists = await userModel.findOne({
+        email
+    })
+        //checks if the user exists then gives 409 err
+        if(isUserExists){
+            res.status(409).json({
+                message:"User already Exists"
+            })
+        }
+   
+   
+   //creating a user 
     const user = await userModel.create({
         userName , 
         email ,
@@ -26,7 +41,8 @@ async function registerUser(req,res){
 
     //we are storing the token of the user in the cookie storage of the website 
     res.cookie('token',token); 
-    
+
+ 
     res.status(201).json({
         mesage:"user registered succesfully",
         user,
